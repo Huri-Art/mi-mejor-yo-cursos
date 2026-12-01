@@ -1,0 +1,144 @@
+{
+  "id": "smart-recovery",
+  "titulo": "SMART Recovery",
+  "descripcion": "Herramientas para entender en qué etapa del cambio estás y ordenar lo que de verdad te importa.",
+  "version": 1,
+  "lecciones": [
+    {
+      "id": "etapas-de-cambio",
+      "tipo": "INFO",
+      "titulo": "Etapas de cambio",
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": "Es difícil cambiar los comportamientos que hemos tenido por mucho tiempo, incluso cuando los nuevos comportamientos son mejores para ti."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Cambiar el comportamiento adictivo es especialmente difícil debido a su naturaleza compulsiva. James Prochaska y Carlo DiClemente desarrollaron el modelo Etapas del Cambio en la década de 1970."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Descubrieron que las personas que dejaban de fumar generalmente intentaban dejar de hacerlo varias veces antes de cambiar permanentemente su comportamiento."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Este modelo no es un proceso lineal. Muchas personas entran y salen de diferentes etapas hasta que finalmente concluyen el proceso; incluso entonces, siempre existe el riesgo de el reinicio al comportamiento."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "A medida que leas la descripción de cada etapa, piensa en cuál te encuentras hoy y recuerda que mañana puedes estar en una etapa diferente. Por ejemplo, si estás en la etapa de preparación hoy porque estás seguro de que quieres cambiar tu comportamiento, mañana puedes estar en la etapa de contemplación porque tienes dudas sobre el cambio. Es útil si sabes dónde te encuentras en tu recuperación. Identificar la etapa en la que te encuentras puede proporcionar claridad en este proceso, que de otro modo sería inexplorado."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Precontemplación"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las personas en esta etapa, por lo general, no tienen la intención de tomar medidas en el futuro cercano y pueden no ser conscientes de que su comportamiento es problemático. Los precontempladores pueden aparecer en terapia o en grupos de ayuda mutua bajo coacción: presión de cónyuges, empleadores, padres o tribunales. Se resisten al cambio y generalmente asignan la responsabilidad de sus problemas a factores externos como la genética, la familia, la sociedad, el sistema legal, etc. No sienten que puedan hacer mucho por la situación y realmente no quieren hacerlo."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Contemplación"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las personas comienzan a evaluar los beneficios y los costos del cambio y pueden sentir emociones contradictorias (tener ambivalencia), que las personas normalmente sienten sobre el cambio. Muchos encuentran que escribir los beneficios y los costos del cambio les ayuda a decidir (ver el ejercicio de análisis de costo-beneficio)."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Preparación"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "En esta etapa, una persona ha decidido que su vida necesita cambiar y está abierta a considerar seriamente las opciones. Recopilan información, evalúan alternativas y dan pequeños pasos para cambiar su comportamiento. Comienzan a mirar hacia el futuro y menos hacia el pasado."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Acción"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Aquí es donde una persona da el paso. La acción puede tomar muchas formas, desde el entorno controlado de un centro de tratamiento, hasta trabajar con un consejero profesional, asistir a grupos de ayuda mutua o trabajar por su cuenta, o alguna combinación de estos. Aquí es donde las personas prueban nuevas formas de manejar situaciones antiguas, emociones incómodas, impulsos y otros desafíos. Esta etapa requiere el mayor compromiso de tiempo y energía, pero también es donde los nuevos cambios comienzan a ser visibles para los demás. Las personas en esta etapa generalmente necesitan relaciones que proveen apoyo. Comienzan a sustituir algunas actividades nuevas y más saludables por las dañinas. Algunas personas experimentan ansiedad en esta etapa, pero aprenden a aceptar una cierta cantidad de molestias a cambio de lograr sus objetivos a largo plazo."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Mantenimiento"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las personas continúan alimentando su confianza a medida que sus vidas avanzan en la nueva dirección. Pero los desafíos persisten; tentaciones inesperadas pueden requerir nuevas ideas o enfoques. Las personas generalmente siguen buscando el apoyo de aquellos en quienes confían y siguen haciendo actividades saludables para lidiar con el estrés."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Salida"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Después de un largo período de mantenimiento, la mayoría de las personas adoptan un nuevo estilo de vida consistente con su nuevo y sobrio comportamiento. Los viejos comportamientos dañinos ya no tienen un lugar en sus vidas. Expresan confianza y autocontrol, y viven vidas más saludables y satisfechas."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Lapso o recaída"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Aunque no es una etapa o parte necesaria del cambio, son comunes y pueden ocurrir en cualquier etapa. Nunca son una excusa para continuar con un comportamiento adictivo. Si un lapso o una recaída ocurre, no significa que una persona tenga que reiniciar tu proceso. Pueden identificar qué estrategias les ayudaron y cuáles no, y usar ese conocimiento para continuar avanzando en su recuperación."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Si caes o recaes, no dejes que conduzca a un auto reproche y un sentimiento de culpa paralizador. Es mejor aceptar el retroceso temporal como una parte normal del cambio y el crecimiento en lugar de llamar a tu recuperación un fracaso y darte por vencido. Si se maneja bien, un lapso o recaída puede ser breve y proporcionar otra oportunidad para el autoempoderamiento."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Después de todo, cuando aprendimos a andar en bicicleta, nos caímos muchas veces antes de saber cómo controlar la bicicleta. Describe una situación en la cual cometiste errores antes de saber manejarla con confianza."
+        }
+      ]
+    },
+    {
+      "id": "jerarquia-de-valores",
+      "tipo": "EJE",
+      "titulo": "Jerarquía de valores y las 5 preguntas",
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": "Tus valores son tus ideas sobre lo que es más importante para ti en tu vida: para qué quieres vivir y por qué quieres vivir. Son las fuerzas silenciosas detrás de muchas de tus acciones y decisiones. El objetivo de la aclaración de valores es que seas plenamente consciente de su influencia, y que explores y reconozcas honestamente lo que realmente valoras en este momento de tu vida."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Puedes ser más autodirigido y efectivo cuando sabes qué valores realmente eliges tener y vivir como adulto, y cuáles tendrán prioridad sobre los demás. Identifica primero tus valores y luego clasifica los 8 más importantes. Algunos valores muy comunes son: familia, trabajo, hijos, etc."
+        },
+        {"tipo": "campo", "id": "v1", "texto": "1"},
+        {"tipo": "campo", "id": "v2", "texto": "2"},
+        {"tipo": "campo", "id": "v3", "texto": "3"},
+        {"tipo": "campo", "id": "v4", "texto": "4"},
+        {"tipo": "campo", "id": "v5", "texto": "5"},
+        {"tipo": "campo", "id": "v6", "texto": "6"},
+        {"tipo": "campo", "id": "v7", "texto": "7"},
+        {"tipo": "campo", "id": "v8", "texto": "8"},
+        {"tipo": "campo", "id": "v9", "texto": "9"},
+        {"tipo": "campo", "id": "v10", "texto": "10"},
+        {
+          "tipo": "parrafo",
+          "texto": "Ahora pon tu lista en orden de prioridad. Luego hazte las siguientes 5 preguntas:"
+        },
+        {"tipo": "campo", "id": "p1", "texto": "¿Qué quiero en mi vida?"},
+        {"tipo": "campo", "id": "p2", "texto": "¿Qué estoy haciendo para conseguir lo que quiero?"},
+        {"tipo": "campo", "id": "p3", "texto": "¿Cómo me siento respecto a lo que estoy haciendo para conseguir lo que quiero?"},
+        {"tipo": "campo", "id": "p4", "texto": "¿Qué puedo hacer diferente para conseguir lo que quiero?"},
+        {"tipo": "campo", "id": "p5", "texto": "¿Cómo me sentiría si cambio lo que estoy haciendo para conseguir lo que quiero?"},
+        {
+          "tipo": "parrafo",
+          "texto": "Ahora escoge un valor y crea una meta para cada día de la semana:"
+        },
+        {"tipo": "campo", "id": "lunes", "texto": "Lunes"},
+        {"tipo": "campo", "id": "martes", "texto": "Martes"},
+        {"tipo": "campo", "id": "miercoles", "texto": "Miércoles"},
+        {"tipo": "campo", "id": "jueves", "texto": "Jueves"},
+        {"tipo": "campo", "id": "viernes", "texto": "Viernes"},
+        {"tipo": "campo", "id": "sabado", "texto": "Sábado"},
+        {"tipo": "campo", "id": "domingo", "texto": "Domingo"}
+      ]
+    }
+  ]
+}

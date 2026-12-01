@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-01",
+  "cursos": [
+    {
+      "id": "smart-recovery",
+      "titulo": "SMART Recovery",
+      "descripcion": "Herramientas para entender en qué etapa del cambio estás y ordenar lo que de verdad te importa.",
+      "version": 1,
+      "bundleUrl": "cursos/smart-recovery.json",
+      "numLecciones": 2
+    }
+  ]
+}

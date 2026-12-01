@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de cursos — Mi mejor Yo</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0A1628; color: #E8F4F8; font: 15px/1.45 "Segoe UI", sans-serif; }
+  header { padding: 22px 20px 8px; max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0; color: #00BCD4; font-size: 22px; letter-spacing: .12em; }
+  .sub { color: #7BA8B8; margin: 6px 0 0; }
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 20px 48px; display: grid; gap: 14px; }
+  .card { background: #111F35; border: 1px solid #1A3048; border-radius: 14px; padding: 14px; }
+  label { display: block; color: #C9A84C; font-size: 11px; letter-spacing: .12em; font-weight: 700; margin: 8px 0 4px; }
+  input, textarea, select { width: 100%; background: #162340; color: #E8F4F8; border: 1px solid #1A3048; border-radius: 8px; padding: 8px 10px; font: inherit; }
+  textarea { min-height: 72px; resize: vertical; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 120px; gap: 10px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button { background: transparent; color: #00BCD4; border: 1px solid #1A3048; border-radius: 8px; padding: 8px 12px; font-weight: 700; letter-spacing: .06em; cursor: pointer; }
+  button.primary { background: #00BCD4; color: #0A1628; border-color: #00BCD4; }
+  button.warn { color: #E24444; }
+  button:hover { border-color: #00BCD4; }
+  .leccion { border: 1px solid #1A3048; border-radius: 12px; padding: 12px; margin-top: 10px; }
+  .leccion.sel { border-color: #C9A84C; }
+  .bloque { display: grid; grid-template-columns: 140px 1fr auto; gap: 8px; margin-top: 8px; align-items: start; }
+  .mini { display: flex; flex-direction: column; gap: 4px; }
+  .mini button { padding: 4px 8px; }
+  pre { white-space: pre-wrap; color: #7BA8B8; font-size: 12px; margin: 0; }
+  @media (max-width: 800px) { .grid, .bloque { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>EDITOR DE CURSOS</h1>
+  <p class="sub">Arma lecturas INFO y ejercicios EJE. El JSON se descarga aquí y se sube a <code>cursos/</code> en GitHub.</p>
+</header>
+<main>
+  <section class="card">
+    <div class="grid">
+      <div><label>ID</label><input id="curso-id"></div>
+      <div><label>TÍTULO</label><input id="curso-titulo"></div>
+      <div><label>VERSIÓN</label><input id="curso-version" type="number" min="1"></div>
+    </div>
+    <label>DESCRIPCIÓN</label>
+    <textarea id="curso-desc"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="primary" id="add-leccion" type="button">Nueva lección</button>
+      <button id="descargar" type="button">Descargar JSON</button>
+      <button id="manifiesto" type="button">Descargar manifest</button>
+      <button id="importar" type="button">Importar JSON</button>
+      <button class="warn" id="nuevo" type="button">Vaciar</button>
+      <input id="archivo" type="file" accept="application/json" hidden>
+    </div>
+  </section>
+  <section class="card" id="lecciones"></section>
+  <section class="card">
+    <label>JSON</label>
+    <pre id="vista"></pre>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const CLAVE = 'mmy-editor-curso';
+
+function vacio() {
+  return { id: 'nuevo-curso', titulo: 'Nuevo curso', descripcion: '', version: 1, lecciones: [] };
+}
+
+let curso = cargar();
+
+function cargar() {
+  try {
+    const guardado = localStorage.getItem(CLAVE);
+    if (guardado) return JSON.parse(guardado);
+  } catch (_) {}
+  return vacio();
+}
+
+function guardar() {
+  leerFormulario();
+  localStorage.setItem(CLAVE, JSON.stringify(curso));
+  $('vista').textContent = JSON.stringify(curso, null, 2);
+}
+
+function leerFormulario() {
+  curso.id = $('curso-id').value.trim() || 'nuevo-curso';
+  curso.titulo = $('curso-titulo').value.trim();
+  curso.descripcion = $('curso-desc').value.trim();
+  curso.version = Number($('curso-version').value) || 1;
+}
+
+function pintarCurso() {
+  $('curso-id').value = curso.id || '';
+  $('curso-titulo').value = curso.titulo || '';
+  $('curso-desc').value = curso.descripcion || '';
+  $('curso-version').value = curso.version || 1;
+  const caja = $('lecciones');
+  caja.innerHTML = '';
+  curso.lecciones.forEach((leccion, i) => caja.appendChild(pintarLeccion(leccion, i)));
+  $('vista').textContent = JSON.stringify(curso, null, 2);
+}
+
+function pintarLeccion(leccion, i) {
+  const art = document.createElement('article');
+  art.className = 'leccion';
+  art.innerHTML = `
+    <div class="grid">
+      <div><label>ID DE LA LECCIÓN</label><input data-k="id" value="${esc(leccion.id)}"></div>
+      <div><label>TÍTULO</label><input data-k="titulo" value="${esc(leccion.titulo)}"></div>
+      <div><label>TIPO</label>
+        <select data-k="tipo">
+          <option value="INFO" ${leccion.tipo === 'INFO' ? 'selected' : ''}>INFO</option>
+          <option value="EJE" ${leccion.tipo === 'EJE' ? 'selected' : ''}>EJE</option>
+        </select>
+      </div>
+    </div>
+    <div class="bloques"></div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" data-act="parrafo">Párrafo</button>
+      <button type="button" data-act="subtitulo">Subtítulo</button>
+      <button type="button" data-act="campo">Espacio para escribir</button>
+      <button type="button" data-act="subir">Subir lección</button>
+      <button type="button" data-act="bajar">Bajar lección</button>
+      <button type="button" class="warn" data-act="borrar">Quitar lección</button>
+    </div>`;
+  art.querySelectorAll('[data-k]').forEach((input) => {
+    input.addEventListener('input', () => {
+      leccion[input.dataset.k] = input.tagName === 'SELECT' ? input.value : input.value;
+      if (input.dataset.k === 'tipo') leccion.tipo = input.value;
+      guardar();
+    });
+  });
+  const bloques = art.querySelector('.bloques');
+  (leccion.bloques || []).forEach((bloque, b) => bloques.appendChild(pintarBloque(leccion, bloque, b)));
+  art.querySelector('[data-act="parrafo"]').onclick = () => agregar(leccion, 'parrafo');
+  art.querySelector('[data-act="subtitulo"]').onclick = () => agregar(leccion, 'subtitulo');
+  art.querySelector('[data-act="campo"]').onclick = () => agregar(leccion, 'campo');
+  art.querySelector('[data-act="subir"]').onclick = () => mover(i, -1);
+  art.querySelector('[data-act="bajar"]').onclick = () => mover(i, 1);
+  art.querySelector('[data-act="borrar"]').onclick = () => {
+    curso.lecciones.splice(i, 1);
+    pintarCurso();
+    guardar();
+  };
+  return art;
+}
+
+function pintarBloque(leccion, bloque, b) {
+  const wrap = document.createElement('div');
+  wrap.className = 'bloque';
+  const tipo = document.createElement('select');
+  [['parrafo', 'Párrafo'], ['subtitulo', 'Subtítulo'], ['campo', 'Para escribir']].forEach(([valor, nombre]) => {
+    const op = document.createElement('option');
+    op.value = valor;
+    op.textContent = nombre;
+    if (bloque.tipo === valor) op.selected = true;
+    tipo.appendChild(op);
+  });
+  tipo.onchange = () => { bloque.tipo = tipo.value; if (bloque.tipo === 'campo' && !bloque.id) bloque.id = 'campo-' + (b + 1); pintarCurso(); guardar(); };
+  const texto = document.createElement('textarea');
+  texto.value = bloque.texto || '';
+  texto.placeholder = bloque.tipo === 'campo' ? 'Etiqueta del espacio' : 'Texto';
+  texto.oninput = () => { bloque.texto = texto.value; guardar(); };
+  const id = document.createElement('input');
+  id.value = bloque.id || '';
+  id.placeholder = 'id';
+  id.hidden = bloque.tipo !== 'campo';
+  id.oninput = () => { bloque.id = id.value.trim(); guardar(); };
+  const col = document.createElement('div');
+  col.appendChild(texto);
+  if (bloque.tipo === 'campo') col.appendChild(id);
+  const mini = document.createElement('div');
+  mini.className = 'mini';
+  mini.appendChild(boton('↑', () => moverBloque(leccion, b, -1)));
+  mini.appendChild(boton('↓', () => moverBloque(leccion, b, 1)));
+  mini.appendChild(boton('×', () => { leccion.bloques.splice(b, 1); pintarCurso(); guardar(); }));
+  wrap.append(tipo, col, mini);
+  return wrap;
+}
+
+function boton(texto, fn) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = texto;
+  b.onclick = fn;
+  return b;
+}
+
+function agregar(leccion, tipo) {
+  leccion.bloques = leccion.bloques || [];
+  const bloque = { tipo, texto: '' };
+  if (tipo === 'campo') bloque.id = 'campo-' + (leccion.bloques.length + 1);
+  leccion.bloques.push(bloque);
+  pintarCurso();
+  guardar();
+}
+
+function mover(i, delta) {
+  const j = i + delta;
+  if (j < 0 || j >= curso.lecciones.length) return;
+  const [item] = curso.lecciones.splice(i, 1);
+  curso.lecciones.splice(j, 0, item);
+  pintarCurso();
+  guardar();
+}
+
+function moverBloque(leccion, b, delta) {
+  const j = b + delta;
+  if (j < 0 || j >= leccion.bloques.length) return;
+  const [item] = leccion.bloques.splice(b, 1);
+  leccion.bloques.splice(j, 0, item);
+  pintarCurso();
+  guardar();
+}
+
+function esc(valor) {
+  return String(valor || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+function descargar(nombre, data) {
+  const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nombre;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function manifiestoDe(cursoActual) {
+  return {
+    version: 1,
+    actualizado: new Date().toISOString().slice(0, 10),
+    cursos: [{
+      id: cursoActual.id,
+      titulo: cursoActual.titulo,
+      descripcion: cursoActual.descripcion,
+      version: cursoActual.version,
+      bundleUrl: 'cursos/' + cursoActual.id + '.json',
+      numLecciones: cursoActual.lecciones.length,
+    }],
+  };
+}
+
+['curso-id', 'curso-titulo', 'curso-desc', 'curso-version'].forEach((id) => {
+  $(id).addEventListener('input', guardar);
+});
+
+$('add-leccion').onclick = () => {
+  leerFormulario();
+  const n = curso.lecciones.length + 1;
+  curso.lecciones.push({ id: 'leccion-' + n, tipo: 'INFO', titulo: 'Lección ' + n, bloques: [] });
+  pintarCurso();
+  guardar();
+};
+
+$('descargar').onclick = () => { guardar(); descargar(curso.id + '.json', curso); };
+$('manifiesto').onclick = () => { guardar(); descargar('manifest.json', manifiestoDe(curso)); };
+$('nuevo').onclick = () => {
+  if (!confirm('¿Vaciar el editor? El curso descargado no se borra.')) return;
+  curso = vacio();
+  localStorage.removeItem(CLAVE);
+  pintarCurso();
+};
+$('importar').onclick = () => $('archivo').click();
+$('archivo').onchange = async () => {
+  const file = $('archivo').files[0];
+  if (!file) return;
+  curso = JSON.parse(await file.text());
+  curso.lecciones = curso.lecciones || [];
+  pintarCurso();
+  guardar();
+  $('archivo').value = '';
+};
+
+pintarCurso();
+</script>
+</body>
+</html>
